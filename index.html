@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<title>Julia Laoz - Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Righteous&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css">
+<style>
+
+*{
+box-sizing: border-box;
+}
+
+html{
+scroll-behavior: smooth;
+}
+
+body {
+margin: 0;
+font-family: "Nunito", Verdana, sans-serif;
+color: #4a3a7a;
+min-width: 320px;
+background-color: #fdf0ff;
+background-image: linear-gradient(180deg, #d6f0ff, #f1e6ff, #ffe4f1, #fff7c9);
+}
+
+/* ---------- MENÚ FIJO ---------- */
+
+nav {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 60px;
+z-index: 10;
+background-image: linear-gradient(180deg, #d9c8ff, #b59cf5, #9b7fe8);
+border-bottom: 3px solid white;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0 50px;
+}
+
+.logo {
+font-family: "Righteous", sans-serif;
+font-size: 28px;
+color: white;
+text-decoration: none;
+text-shadow: 2px 2px 0 #7a62d6, 0 0 10px rgba(255,255,255,.8);
+}
+
+.menu {
+display: flex;
+gap: 10px;
+}
+
+.menu a {
+color: white;
+font-weight: 800;
+text-decoration: none;
+padding: 8px 18px;
+border-radius: 30px;
+}
+
+.menu a:hover {
+background-color: rgba(255, 255, 255, 0.35);
+}
+
+.boton-menu {
+display: none;
+color: white;
+font-weight: 800;
+font-size: 18px;
+cursor: pointer;
+}
+
+
+/* ---------- DECORACIONES ---------- */
+
+header, footer {
+position: relative;
+overflow: hidden;
+}
+
+.hero-texto, .imagen-hero, .sobre-mi, .titulo, .texto-centro, .ventana, .galeria, .metodos, .social, .contacto-titulo, .contacto-texto {
+position: relative;
+z-index: 1;
+}
+
+.deco {
+position: absolute;
+z-index: 0;
+pointer-events: none;
+animation: brillar 3s ease-in-out infinite;
+}
+
+.estrella { color: #ffe873; text-shadow: 0 0 8px white, 2px 2px 0 #b59cf5; }
+.corazon { color: #ff8fc7; text-shadow: 0 0 8px white; animation-name: latir; }
+.violeta { color: #b59cf5; }
+.celeste { color: #8fd8ff; }
+
+@keyframes brillar {
+50% { transform: scale(0.6) rotate(20deg); opacity: 0.6; }
+}
+
+@keyframes latir {
+50% { transform: scale(1.3); }
+}
+
+.nube {
+pointer-events: none;
+position: absolute;
+z-index: 0;
+width: 130px;
+height: 40px;
+background-color: white;
+border-radius: 40px;
+opacity: 0.9;
+box-shadow: 0 6px 0 #e8dcff;
+animation: pasar 12s ease-in-out infinite alternate;
+}
+
+.nube:before, .nube:after {
+content: "";
+position: absolute;
+background-color: white;
+border-radius: 50%;
+}
+
+.nube:before {
+width: 60px;
+height: 60px;
+top: -28px;
+left: 20px;
+}
+
+.nube:after {
+width: 75px;
+height: 75px;
+top: -38px;
+left: 58px;
+}
+
+@keyframes pasar {
+to { transform: translateX(60px); }
+}
+
+.fondo-seccion {
+position: relative;
+overflow: hidden;
+}
+
+/* ---------- ENCABEZADO ---------- */
+
+header {
+min-height: 100vh;
+padding: 120px 50px 60px;
+display: flex;
+align-items: center;
+justify-content: space-around;
+}
+
+.hero-texto {
+width: 50%;
+}
+
+h1 {
+font-family: "Righteous", sans-serif;
+font-weight: 400;
+font-size: 110px;
+line-height: 1;
+margin: 20px 0;
+color: white;
+-webkit-text-stroke: 3px #6b56b8;
+paint-order: stroke fill;
+text-shadow: 5px 5px 0 #ff8fc7, 9px 9px 0 #b59cf5;
+}
+
+.hero-sub {
+font-size: 22px;
+font-weight: 700;
+margin-bottom: 30px;
+}
+
+.btn {
+display: inline-block;
+background-image: linear-gradient(180deg, #c9ecff, #7fcdf5);
+color: #4a3a7a;
+font-family: "Righteous", sans-serif;
+font-size: 18px;
+text-decoration: none;
+border: 2px solid white;
+border-radius: 35px;
+padding: 14px 35px;
+margin-right: 12px;
+box-shadow: 0 4px 0 #4fa3d1;
+}
+
+.btn-rosa {
+color: #4a3a7a;
+background-image: linear-gradient(180deg, #ffc2e2, #ff8fc7);
+box-shadow: 0 4px 0 #d9609f;
+}
+
+.btn:hover {
+margin-top: 3px;
+box-shadow: 0 1px 0 #4fa3d1;
+}
+
+ .imagen-hero {
+    display: block;
+    width: 390px;
+    max-width: 42%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 22px rgba(181, 156, 245, .22));
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 82%, rgba(0,0,0,.65) 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black 82%, rgba(0,0,0,.65) 92%, transparent 100%);
+}
+
+.cinta {
+background-color: #fff3a8;
+color: #6b56b8;
+font-family: "Righteous", sans-serif;
+font-size: 20px;
+padding: 10px 0;
+border-top: 4px solid white;
+border-bottom: 4px solid white;
+}
+
+/* ---------- SECCIONES ---------- */
+
+
+section {
+padding: 90px 0;
+}
+
+.titulo {
+font-family: "Righteous", sans-serif;
+font-size: 56px;
+color: #6b56b8;
+text-shadow: 3px 3px 0 #ffe873;
+text-align: center;
+margin-bottom: 20px;
+}
+
+.texto-centro {
+font-size: 20px;
+text-align: center;
+max-width: 700px;
+margin: 0 auto 40px;
+padding: 0 20px;
+}
+
+
+.ventana {
+width: 80%;
+max-width: 1100px;
+margin: 0 auto;
+background-color: white;
+border: 3px solid #6b56b8;
+border-radius: 14px;
+box-shadow: 8px 8px 0 #6b56b8;
+overflow: hidden;
+}
+
+.ventana-barra {
+background-image: linear-gradient(180deg, #9a88ff, #5b3fe0);
+border-bottom: 3px solid #6b56b8;
+color: white;
+font-family: "Righteous", sans-serif;
+padding: 10px 15px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.punto {
+width: 14px;
+height: 14px;
+border-radius: 50%;
+border: 2px solid white;
+}
+
+.rosa { background-color: #ff8fc7; }
+.lima { background-color: #ffe873; }
+.aqua { background-color: #8fd8ff; }
+
+.ventana-nombre {
+margin-left: auto;
+}
+
+.sobre-mi {
+display: flex;
+gap: 40px;
+padding: 35px;
+}
+
+.avatar {
+width: 35%;
+height: 300px;
+border: 4px solid #6b56b8;
+border-radius: 20px;
+box-shadow: 6px 6px 0 #ff8fc7;
+background-image: linear-gradient(135deg, #e2d6ff, #8fd8ff, #ffe873);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 100px;
+}
+
+.sobre-texto {
+width: 65%;
+font-size: 18px;
+line-height: 1.6;
+}
+
+.habilidad {
+font-weight: 800;
+margin-top: 15px;
+}
+
+.barra {
+height: 22px;
+border: 2px solid #6b56b8;
+border-radius: 20px;
+background-color: #f4faff;
+overflow: hidden;
+}
+
+.relleno {
+height: 100%;
+border-radius: 20px;
+background-image: repeating-linear-gradient(-45deg, #8fd8ff 0px, #8fd8ff 12px, #b8e6ff 12px, #b8e6ff 24px);
+}
+
+.relleno-rosa {
+background-image: repeating-linear-gradient(-45deg, #ff8fc7 0px, #ff8fc7 12px, #ffc2e2 12px, #ffc2e2 24px);
+}
+
+.relleno-lila {
+background-image: repeating-linear-gradient(-45deg, #a58bf0 0px, #a58bf0 12px, #cdbcff 12px, #cdbcff 24px);
+}
+
+.relleno-lima {
+background-image: repeating-linear-gradient(-45deg, #ffd93d 0px, #ffd93d 12px, #ffe873 12px, #ffe873 24px);
+}
+
+.programas {
+margin-top: 25px;
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.programas span {
+background-color: #e2d6ff;
+border: 2px solid #6b56b8;
+border-radius: 30px;
+padding: 4px 14px;
+font-weight: 800;
+font-size: 15px;
+}
+
+/* ---------- VÍDEOS, DIBUJOS Y MAQUETACIÓN ---------- */
+
+.galeria {
+display: flex;
+flex-wrap: wrap;
+width: 80%;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.video {
+    display: block;
+    width: 33.33%;
+    padding: 8px;
+}
+
+.video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 3px solid #6b56b8;
+    border-radius: 14px;
+    box-shadow: 5px 5px 0 #6b56b8;
+    background-color: #fff3a8;
+}
+
+.video iframe:hover {
+    box-shadow: 8px 8px 0 #ff8fc7;
+}
+
+/* Formato vertical para YouTube Shorts */
+.video-short {
+    max-width: 260px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.video-short iframe {
+    aspect-ratio: 9 / 16;
+}
+
+.video-enlace {
+    display: inline-block;
+    margin: 12px 0 4px 4px;
+    color: #6b56b8;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.video-pendiente {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 15px;
+    text-align: center;
+    color: #6b56b8;
+    background: #fff3a8;
+    border: 3px dashed #6b56b8;
+    border-radius: 14px;
+}
+
+.obra {
+display: block;
+width: 33.33%;
+padding: 8px;
+}
+
+.obra img {
+display: block;
+width: 100%;
+height: 260px;
+object-fit: cover;
+background-color: #e2d6ff;
+border: 3px solid #6b56b8;
+border-radius: 14px;
+box-shadow: 5px 5px 0 #6b56b8;
+}
+
+.obra img:hover {
+box-shadow: 8px 8px 0 #ff8fc7;
+}
+
+.avatar img {
+display: block;
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.avatar {
+overflow: hidden;
+}
+
+.subtitulo {
+font-family: "Righteous", sans-serif;
+font-size: 30px;
+color: #6b56b8;
+padding: 25px 35px 0;
+}
+
+.maq-texto {
+font-size: 18px;
+line-height: 1.6;
+padding: 10px 35px 0;
+}
+
+.mini {
+display: flex;
+flex-wrap: wrap;
+padding: 20px 27px 30px;
+}
+
+.mini .obra img {
+height: 150px;
+}
+
+.imagen-sola {
+padding: 25px 35px 35px;
+}
+
+.imagen-sola img {
+display: block;
+width: 100%;
+height: auto;
+background-color: #ffe4f1;
+border: 3px solid #6b56b8;
+border-radius: 14px;
+box-shadow: 5px 5px 0 #6b56b8;
+}
+
+.separador {
+height: 40px;
+}
+
+/* ---------- CONTACTO ---------- */
+
+footer {
+background-image: linear-gradient(180deg, #8d74e8, #6a52c9);
+border-top: 5px solid white;
+color: white;
+text-align: center;
+padding: 80px 20px 40px;
+}
+
+.contacto-titulo {
+position: relative;
+font-family: "Righteous", sans-serif;
+font-size: 56px;
+text-shadow: 3px 3px 0 #ff8fc7;
+}
+
+.contacto-texto {
+font-size: 20px;
+margin: 20px 0 50px;
+}
+
+ .metodos{
+display: flex;
+justify-content: center;
+gap: 20px;
+max-width: 900px;
+margin: 0 auto 40px;
+}
+
+
+/* ---------- CONTACTO ---------- */
+
+footer {
+    background-image: linear-gradient(180deg, #8d74e8, #6a52c9);
+    border-top: 5px solid white;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.contacto-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contacto-info a,
+.ubicacion {
+    flex: 1;
+    min-width: 180px;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 12px;
+}
+
+.contacto-info b {
+    display: block;
+    font-family: "Righteous", sans-serif;
+    font-size: 20px;
+    color: #fff3a8;
+    margin-bottom: 6px;
+}
+
+.contacto-info a:hover {
+    color: #ffe873;
+    transform: translateY(-3px);
+    transition: 0.3s;
+}
+
+
+/* ---------- TABLET GRANDE ---------- */
+
+@media (max-width: 1024px) {
+
+nav { padding: 0 25px; }
+.logo { font-size: 24px; }
+.menu { gap: 2px; }
+.menu a { padding: 8px 11px; font-size: 14px; }
+
+h1 { font-size: 90px; }
+.galeria { width: 90%; }
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 768px) {
+
+nav { padding: 0 30px; }
+.boton-menu { display: block; }
+.menu {
+display: none;
+position: absolute;
+top: 57px;
+left: 0;
+width: 100%;
+flex-direction: column;
+gap: 0;
+background-color: #9b7fe8;
+border-bottom: 3px solid white;
+}
+.menu a { padding: 16px 30px; font-size: 18px; border-radius: 0; }
+
+header { padding: 110px 30px 50px; }
+h1 { font-size: 80px; }
+.hero-sub { font-size: 18px; }
+.imagen-hero { width: 300px; max-width: 42%; }
+.nube { transform: scale(0.8); }
+
+section { padding: 70px 0; }
+.titulo, .contacto-titulo { font-size: 42px; }
+.texto-centro, .contacto-texto { font-size: 18px; }
+
+.ventana { width: 90%; }
+.sobre-mi { padding: 25px; gap: 25px; }
+.avatar { height: 250px; font-size: 70px; }
+
+.galeria { width: 92%; }
+.video { width: 50%; }
+.video img { height: 180px; }
+.obra { width: 33.33%; }
+.obra img { height: 170px; }
+.mini .obra img { height: 120px; }
+.subtitulo { font-size: 26px; padding: 20px 25px 0; }
+.maq-texto { padding: 10px 25px 0; }
+.mini { padding: 15px 17px 25px; }
+.imagen-sola { padding: 20px 25px 25px; }
+
+.metodos { width: 92%; }
+}
+
+/* ---------- MÓVIL ---------- */
+
+@media (max-width: 425px) {
+
+nav { padding: 0 20px; }
+.logo { font-size: 24px; }
+.menu a { padding: 16px 20px; }
+
+header { flex-direction: column-reverse; text-align: center; padding: 90px 20px 40px; min-height: auto; }
+.hero-texto { width: 100%; }
+h1 { font-size: 56px; -webkit-text-stroke: 2px #6b56b8; text-shadow: 3px 3px 0 #ff8fc7, 5px 5px 0 #b59cf5; }
+.hero-sub { font-size: 16px; }
+.btn { font-size: 15px; padding: 12px 24px; margin: 0 5px 10px; }
+.imagen-hero { width: 230px; max-width: 75%; margin-bottom: 20px; }
+.deco { font-size: 22px !important; }
+.nube { display: none; }
+.nube.visible-movil { display: block; }
+
+section { padding: 50px 0; }
+.titulo, .contacto-titulo { font-size: 32px; }
+.texto-centro, .contacto-texto { font-size: 16px; }
+
+.ventana { width: 92%; }
+.sobre-mi { flex-direction: column; padding: 20px; }
+.avatar, .sobre-texto { width: 100%; }
+.avatar { height: 200px; }
+.sobre-texto { font-size: 16px; }
+
+.galeria { width: 96%; }
+.video { width: 100%; padding: 6px 0; }
+.video img { height: 200px; }
+.obra { width: 50%; padding: 5px; }
+.obra img { height: 140px; }
+.mini .obra { padding: 4px; }
+.mini .obra img { height: 90px; }
+.subtitulo { font-size: 22px; padding: 18px 20px 0; }
+.maq-texto { font-size: 16px; padding: 8px 20px 0; }
+.mini { padding: 12px 11px 20px; }
+.imagen-sola { padding: 15px 20px 20px; }
+
+.contacto-info {
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contacto-info a,
+.ubicacion {
+    width: 100%;
+}
+
+.social { flex-wrap: wrap; }
+.copyright { font-size: 12px; }
+}
+
+</style>
+</head>
+<body>
+
+
+<nav>
+	<a href="#inicio" class="logo">Julia*Laoz</a>
+	<div class="boton-menu">☰ MENU</div>
+	<div class="menu">
+		<a href="#inicio">Inicio</a>
+		<a href="#sobre-mi">Sobre mí</a>
+		<a href="#videos">Vídeos</a>
+		<a href="#dibujos">Dibujos</a>
+		<a href="#maquetacion">Maquetación</a>
+		<a href="#contacto">Contacto</a>
+	</div>
+</nav>
+
+<header id="inicio">
+	<div class="nube" style="top:100px; left:5%"></div>
+	<div class="nube" style="top:60%; left:55%; transform:scale(0.7)"></div>
+	<div class="nube visible-movil" style="top:75px; right:5%"></div>
+	<span class="deco estrella" style="top:15%; left:46%; font-size:44px">★</span>
+	<span class="deco corazon" style="top:28%; right:6%; font-size:40px">♥</span>
+	<span class="deco violeta" style="bottom:12%; left:4%; font-size:36px">✦</span>
+	<span class="deco celeste" style="top:50%; left:42%; font-size:30px; animation-delay:1s">✧</span>
+	<span class="deco corazon" style="bottom:8%; right:30%; font-size:28px; animation-delay:.5s">♥</span>
+	<span class="deco estrella" style="bottom:22%; right:4%; font-size:30px; animation-delay:1.4s">✦</span>
+	<div class="hero-texto">
+		<h1>Julia<br>Laoz</h1>
+		<div class="hero-sub">Proyectos y estudios de dibujo, maquetación, animación 2D/3D y montaje de vídeos :P.</div>
+		<a href="#dibujos" class="btn">Ver trabajos</a>
+		<a href="#contacto" class="btn btn-rosa">Hablemos</a>
+	</div>
+	<img class="imagen-hero" src="dibujos3/imagen-hero.png" alt="Ilustración de Julia">
+</header>
+
+<div class="cinta">
+	<marquee>★ ILUSTRACIÓN DIGITAL ♥ ANIMACIÓN 2D ✦ MOTION GRAPHICS ★ CHARACTER DESIGN ✦</marquee>
+</div>
+
+<section id="sobre-mi" class="fondo-seccion">
+	<span class="deco estrella" style="top:40px; left:6%; font-size:34px">★</span>
+	<span class="deco corazon" style="top:90px; right:7%; font-size:34px">♥</span>
+	<span class="deco celeste" style="bottom:50px; left:10%; font-size:30px">✧</span>
+	<div class="titulo">♥ Sobre mí ★</div>
+	<div class="ventana">
+		<div class="ventana-barra">
+			<span class="punto rosa"></span>
+			<span class="punto lima"></span>
+			<span class="punto aqua"></span>
+			<span class="ventana-nombre">kotolepoto.exe</span>
+		</div>
+		<div class="sobre-mi">
+			<div class="avatar"><img src="dibujos3/holi.gif"></div>
+			<div class="sobre-texto">
+				Hola, soy Julia, artista visual de Sevilla. Me gusta mucho aprender y mejorar continuamente sobre arte, además de aportar todo lo que puedo con lo que ya sé :3.
+
+				<div class="habilidad">Dibujo e ilustración</div>
+				<div class="barra"><div class="relleno" style="width:95%"></div></div>
+
+				<div class="habilidad">Animación 2D</div>
+				<div class="barra"><div class="relleno relleno-rosa" style="width:70%"></div></div>
+
+				<div class="habilidad">Modelado 3D</div>
+				<div class="barra"><div class="relleno relleno-lila" style="width:50%"></div></div>
+
+				<div class="habilidad">Diseño gráfico</div>
+				<div class="barra"><div class="relleno relleno-lima" style="width:80%"></div></div>
+
+				<div class="programas">
+					<span>Photoshop</span>
+					<span>Illustrator</span>
+					<span>After Effects</span>
+					<span>Blender</span>
+					<span>Clip Studio Paint</span>
+					<span>Premiere</span>
+					<span>Indesign</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="videos" class="fondo-seccion">
+	<div class="nube" style="top:50px; right:6%; transform:scale(0.7)"></div>
+	<span class="deco corazon" style="top:60px; left:7%; font-size:34px">♥</span>
+	<span class="deco estrella" style="bottom:50px; right:9%; font-size:36px">★</span>
+	<span class="deco violeta" style="bottom:90px; left:5%; font-size:30px">✦</span>
+
+	<div class="titulo">★ Vídeos ♥</div>
+	<div class="texto-centro">Mis animaciones y proyectos. Pulsa sobre un vídeo para verlo.</div>
+
+	
+	<div class="galeria zona-videos">
+        <div class="video">
+            <iframe src="https://www.youtube-nocookie.com/embed/BPm8FGKYeEw"
+                title="Vídeo 2" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            <a class="video-enlace" href="https://youtu.be/BPm8FGKYeEw" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+        </div>
+        <div class="video">
+            <iframe src="https://www.youtube-nocookie.com/embed/jNEGVpbsc7E"
+                title="Vídeo 4" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            <a class="video-enlace" href="https://youtu.be/jNEGVpbsc7E" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+        </div>
+        <div class="video">
+            <iframe src="https://www.youtube-nocookie.com/embed/WWx6ScBQE9E"
+                title="Vídeo 5" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            <a class="video-enlace" href="https://youtu.be/WWx6ScBQE9E" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+        </div>
+        <div class="video video-short">
+            <iframe src="https://www.youtube-nocookie.com/embed/7h-Pc5Vgi9M"
+                title="YouTube Short 2" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            <a class="video-enlace" href="https://youtube.com/shorts/7h-Pc5Vgi9M" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+        </div>
+        <div class="video video-short">
+            <iframe src="https://www.youtube-nocookie.com/embed/PAZ0VjIboq4"
+                title="YouTube Short 3" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            <a class="video-enlace" href="https://youtube.com/shorts/PAZ0VjIboq4" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+        </div>
+    </div>
+</section>
+
+<section id="dibujos" class="fondo-seccion">
+	<span class="deco estrella" style="top:40px; right:6%; font-size:34px">★</span>
+	<span class="deco corazon" style="top:90px; left:6%; font-size:34px">♥</span>
+	<span class="deco celeste" style="bottom:50px; right:10%; font-size:30px">✧</span>
+
+	<div class="titulo">♥ Dibujos ★</div>
+	<div class="texto-centro">Ilustraciones, trabajos y diseño de personajes. Pulsa en una imagen para verla en grande.</div>
+
+	<div class="galeria zona-imagenes">
+		<a class="obra" href="dibujos1/02 Turn Around PINOCHO_Laoz_Julia.gif" title="Hecho con Photoshop"><img alt="Dibujo 1"></a>
+		<a class="obra" href="dibujos1/04. BACKGROUND ACUARELAS_Laoz_Julia.jpg" title="Hecho con Photoshop"><img alt="Dibujo 2"></a>
+		<a class="obra" href="dibujos1/05-MOVIMIENTO-ANIMAL_Laoz-julia.gif" title="Hecho con Clip Studio Paint"><img alt="Hecho con Clip Studio Paint"></a>
+		<a class="obra" href="dibujos1/aiko aosijaoisjao.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 4"></a>
+		<a class="obra" href="dibujos1/caine.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 5"></a>
+		<a class="obra" href="dibujos1/comision ana 1.png" title="Hecho con Clip Studio Paint, Photoshop y Premiere"><img alt="Dibujo 6"></a>
+		<a class="obra" href="dibujos1/Construcción.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 7"></a>
+		<a class="obra" href="dibujos1/deivito marutinesu.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 8"></a>
+		<a class="obra" href="dibujos1/expresiones.png" title="Hecho con Clip Studio Paint y Photoshop"><img alt="Dibujo 9"></a>
+		<a class="obra" href="dibujos2/giro.gif" title="Hecho con Clip Studio Paint"><img alt="Dibujo 10"></a>
+		<a class="obra" href="dibujos2/GLUP.gif" title="Hecho con FireAlpaca"><img alt="Dibujo 11"></a>
+		<a class="obra" href="dibujos2/griffith v2.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 12"></a>
+		<a class="obra" href="dibujos2/hannibal.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 13"></a>
+		<a class="obra" href="dibujos2/Ilustración12.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 14"></a>
+		<a class="obra" href="dibujos2/Kanji asdkajsdlkajsldkja.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 15"></a>
+		<a class="obra" href="dibujos2/KUMA CS.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 16"></a>
+		<a class="obra" href="dibujos2/lich.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 17"></a>
+		<a class="obra" href="dibujos2/LLEGA EL VERANO Y LAS MANOS EN EL ANOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.gif" title="Hecho con FireAlpaca"><img alt="Dibujo 18"></a>
+		<a class="obra" href="dibujos2/lo niño jejejeej.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 19"></a>
+		<a class="obra" href="dibujos3/lollipop.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 20"></a>
+		<a class="obra" href="dibujos3/manitowooooooooooooooooooooooooooooooooooooooooooooooooo.gif" title="Título del dibujo 21"><img alt="Dibujo 21"></a>
+		<a class="obra" href="dibujos3/matiii.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 22"></a>
+		<a class="obra" href="dibujos3/mis bebes.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 23"></a>
+		<a class="obra" href="dibujos3/timmmm.png" title="Hecho con Clip Studio Paint"><img alt="Dibujo 24"></a>
+	</div>
+</section>
+
+<section id="maquetacion" class="fondo-seccion">
+	<div class="nube" style="top:50px; left:5%; transform:scale(0.7)"></div>
+	<span class="deco estrella" style="top:60px; right:7%; font-size:34px">★</span>
+	<span class="deco corazon" style="bottom:60px; left:8%; font-size:34px">♥</span>
+
+	<div class="titulo">★ Maquetación ♥</div>
+	<div class="texto-centro">Trabajos de diseño editorial, carteles y composición.</div>
+
+	<div class="ventana">
+		<div class="ventana-barra">
+			<span class="punto rosa"></span>
+			<span class="punto lima"></span>
+			<span class="punto aqua"></span>
+			<span class="ventana-nombre">maquetacion_1.exe</span>
+		</div>
+		
+		<div class="subtitulo">Maquetación 1 · Mini librito regalo inspirado en Berserk</div>
+		<div class="maq-texto">Todos los dibujos fueron hechos en Clip Studio Paint y finalmente maquetados en Adobe Indesign para finalmente prepararlos para impresión.</div>
+
+		
+		<div class="mini zona-imagenes">
+				<a class="obra" href="compaginacion/1.png" title="Maquetación 1 - imagen 1"><img alt="Maquetación 1 imagen 1"></a>
+				<a class="obra" href="compaginacion/2.png" title="Maquetación 1 - imagen 2"><img alt="Maquetación 1 imagen 2"></a>
+				<a class="obra" href="compaginacion/3.png" title="Maquetación 1 - imagen 3"><img alt="Maquetación 1 imagen 3"></a>
+				<a class="obra" href="compaginacion/4.png" title="Maquetación 1 - imagen 4"><img alt="Maquetación 1 imagen 4"></a>
+				<a class="obra" href="compaginacion/5.png" title="Maquetación 1 - imagen 5"><img alt="Maquetación 1 imagen 5"></a>
+				<a class="obra" href="compaginacion/6.png" title="Maquetación 1 - imagen 6"><img alt="Maquetación 1 imagen 6"></a>
+				<a class="obra" href="compaginacion/7.png" title="Maquetación 1 - imagen 7"><img alt="Maquetación 1 imagen 7"></a>
+	</div>
+
+	<div class="separador"></div>
+
+	<div class="ventana">
+		<div class="ventana-barra">
+			<span class="punto rosa"></span>
+			<span class="punto lima"></span>
+			<span class="punto aqua"></span>
+			<span class="ventana-nombre">maquetacion_2.exe</span>
+		</div>
+		<div class="subtitulo">Maquetación 2 · Cartel inspirado en poster de WW2</div>
+		<div class="maq-texto">Cartel inspirado en un poster de la WW2 con un personaje de la serie "Attack on Titan". Hecho con Photoshop, Clip Studio Paint, Indesign e Illustrator.</div>
+
+		
+		<div class="imagen-sola zona-imagenes">
+			<a class="obra" href="compaginacion/cartel_IDI_Laoz_Julia.png" title="Maquetación 2"><img alt="Maquetación 2"></a>
+		</div>
+	</div>
+</section>
+
+
+<footer id="contacto">
+    <div class="contacto-info">
+        <a href="mailto:julialaozremesal@gmail.com">
+            <b>Email</b>
+            julialaozremesal@gmail.com
+        </a>
+        <div class="ubicacion">
+            <b>Ubicación</b>
+            Sevilla, España
+        </div>
+        <a href="https://www.instagram.com/kotolepoto?fqnt=ZDNlZDc0MzIxNw==" target="_blank">
+            <b>Instagram</b>
+            @KotoLePoto
+        </a>
+    </div>
+</footer>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script>
+<script>
+$(document).ready(function(){
+
+	
+	$("a.obra").each(function(){
+		$(this).find("img").attr("src", $(this).attr("href"));
+	});
+
+	
+	$("a.video").each(function(){
+		var enlace = $(this).attr("href");
+		var id = enlace.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+		if(id){
+			$(this).addClass("ok");
+			$(this).find("img").attr("src", "https://img.youtube.com/vi/" + id[1] + "/hqdefault.jpg");
+		}else{
+			var numero = $("a.video").index(this) + 1;
+			$(this).find("img").attr("src", "https://placehold.co/600x400/fff3a8/4a3a7a?text=Video+" + numero);
+		}
+	});
+
+	
+	$("a.video").click(function(e){
+		if(!$(this).hasClass("ok")){
+			e.preventDefault();
+		}
+	});
+
+	
+	$(".zona-imagenes").each(function(){
+		$(this).magnificPopup({
+			delegate: "a.obra",
+			type: "image",
+			gallery: {enabled: true},
+			image: {titleSrc: "title"}
+		});
+	});
+
+
+
+	$(".boton-menu").click(function(){
+		$(".menu").slideToggle();
+	});
+
+	
+	$(".menu a").click(function(){
+		if($(window).width() <= 768){
+			$(".menu").slideUp();
+		}
+	});
+
+	
+	$(window).resize(function(){
+		if($(window).width() > 768){
+			$(".menu").removeAttr("style");
+		}
+	});
+
+});
+</script>
+
+</body>
+</html>
